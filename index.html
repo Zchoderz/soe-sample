@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Portfolio of Frinze Jhun Morales, an SHS ICT student and aspiring SEO Specialist in the Philippines.">
+    <title>Frinze Jhun Morales | SEO Specialist</title>
+
+    <!-- Google Fonts: Space Grotesk for bold headers, Inter for clean body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            /* Deep Dark Theme Colors */
+            --bg-deep: #050b14;
+            --bg-nav: rgba(5, 11, 20, 0.75);
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-hover: rgba(255, 255, 255, 0.06);
+
+            /* Typography Colors */
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+
+            /* Accents */
+            --gold-primary: #f59e0b;
+            --gold-glow: rgba(245, 158, 11, 0.15);
+            --blue-glow: rgba(56, 189, 248, 0.1);
+
+            /* Layout Variabels */
+            --gap-standard: 24px;
+            --section-padding: 80px;
+            --radius-lg: 20px;
+            --radius-sm: 12px;
+            --nav-height: 90px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.8;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Ambient Background Glows */
+        .ambient-glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .glow-1 {
+            top: -10%;
+            left: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: var(--blue-glow);
+        }
+
+        .glow-2 {
+            top: 40%;
+            right: -20%;
+            width: 60vw;
+            height: 60vw;
+            background: var(--gold-glow);
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        h2 {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 3rem;
+            letter-spacing: -0.02em;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            color: var(--text-muted);
+            font-size: 1.125rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #fcd34d, var(--gold-primary), #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Layout Classes */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        section {
+            padding: var(--section-padding) 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .glass-card:hover {
+            background: var(--glass-hover);
+            transform: translateY(-8px);
+            border-color: rgba(245, 158, 11, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(245, 158, 11, 0.1);
+        }
+
+        .glass-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Button Framework */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.125rem 2.5rem;
+            border-radius: 100px;
+            font-weight: 600;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.125rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold-primary), #d97706);
+            color: #000;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.5);
+        }
+
+        .btn-outline {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--text-main);
+            transform: translateY(-2px);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: var(--nav-height);
+            background: transparent;
+            z-index: 1000;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        nav.scrolled {
+            background: var(--bg-nav);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            height: 70px;
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .nav-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: -0.05em;
+        }
+
+        .nav-logo span {
+            color: var(--gold-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0%;
+            height: 2px;
+            background: var(--gold-primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile Menu Button */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-main);
+            cursor: pointer;
+            width: 30px;
+            height: 20px;
+            position: relative;
+            z-index: 1001;
+        }
+
+        .mobile-toggle span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background: currentColor;
+            position: absolute;
+            transition: 0.3s;
+        }
+
+        .mobile-toggle span:first-child {
+            top: 0;
+        }
+
+        .mobile-toggle span:nth-child(2) {
+            top: 9px;
+        }
+
+        .mobile-toggle span:last-child {
+            top: 18px;
+        }
+
+        .mobile-toggle.active span:first-child {
+            transform: rotate(45deg);
+            top: 9px;
+        }
+
+        .mobile-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-toggle.active span:last-child {
+            transform: rotate(-45deg);
+            top: 9px;
+        }
+
+        /* Hero Section */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: var(--nav-height);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            border-radius: 100px;
+            color: var(--gold-primary);
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        .hero-text {
+            max-width: 800px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image-wrapper {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            aspect-ratio: 3/4;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+        }
+
+        .about-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(20%);
+            transition: filter 0.5s ease;
+        }
+
+        .about-image-wrapper:hover img {
+            filter: grayscale(0%);
+        }
+
+        .about-list {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .about-list li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+            font-weight: 500;
+            background: var(--glass-bg);
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--glass-border);
+        }
+
+        .about-list svg {
+            color: var(--gold-primary);
+        }
+
+        /* Grid Layouts for Cards */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--gap-standard);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: var(--gap-standard);
+        }
+
+        /* Card Interiors */
+        .icon-box {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            color: var(--gold-primary);
+            transition: transform 0.3s ease;
+        }
+
+        .glass-card:hover .icon-box {
+            transform: scale(1.1) rotate(5deg);
+            background: rgba(245, 158, 11, 0.1);
+            border-color: rgba(245, 158, 11, 0.3);
+        }
+
+        .card-number {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.03);
+            line-height: 1;
+            transition: color 0.3s ease;
+        }
+
+        .glass-card:hover .card-number {
+            color: rgba(245, 158, 11, 0.1);
+        }
+
+        /* Testimonial Section */
+        .testimonial-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .quote-mark {
+            font-size: 5rem;
+            font-family: serif;
+            color: var(--gold-primary);
+            opacity: 0.3;
+            line-height: 0;
+            display: block;
+            margin-bottom: 3rem;
+        }
+
+        .testimonial-text {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--text-main);
+            line-height: 1.4;
+            font-style: italic;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-card {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-sm);
+            color: var(--text-main);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-card:hover {
+            background: var(--glass-hover);
+            border-color: var(--gold-primary);
+            transform: translateX(10px);
+        }
+
+        .form-group {
+            margin-bottom: var(--gap-standard);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1.25rem 1.5rem;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-sm);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+            background: rgba(0, 0, 0, 0.4);
+            box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 180px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 0;
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+            margin-top: var(--section-padding);
+        }
+
+        .footer-socials {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-socials a {
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+        }
+
+        .footer-socials a:hover {
+            color: var(--gold-primary);
+        }
+
+        /* Utilities */
+        svg {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-100 {
+            transition-delay: 100ms;
+        }
+
+        .delay-200 {
+            transition-delay: 200ms;
+        }
+
+        .delay-300 {
+            transition-delay: 300ms;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image-wrapper {
+                max-width: 500px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --section-padding: 60px;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: var(--nav-height);
+                left: 0;
+                width: 100%;
+                height: 0;
+                background: rgba(5, 11, 20, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                overflow: hidden;
+                transition: height 0.4s ease;
+            }
+
+            .nav-links.active {
+                height: calc(100vh - var(--nav-height));
+            }
+
+            .nav-links a {
+                font-size: 1.5rem;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Ambient Backgrounds -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container nav-inner">
+            <a href="#" class="nav-logo">Frinze<span>.</span></a>
+
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">About</a></li>
+                <li><a href="#why-me">Why Me</a></li>
+                <li><a href="#expertise">Expertise</a></li>
+                <li><a href="#goals">Goals</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container">
+            <div class="hero-text fade-up">
+                <span class="hero-badge">Available for hire</span>
+                <h1>Hi, I'm Frinze Jhun Morales.<br>Hire Me as Your <span class="gradient-text">SEO Specialist</span>
+                </h1>
+                <p style="font-size: 1.25rem; max-width: 600px;">I help businesses increase qualified organic traffic,
+                    dominate search rankings, and turn visitors into revenue through data-driven SEO strategies.</p>
+                <div class="hero-actions">
+                    <a href="#expertise" class="btn btn-primary">View My Work</a>
+                    <a href="#contact" class="btn btn-outline">Let's Talk</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image-wrapper fade-up">
+                    <img src="./Gemini_Generated_Image_1hw23f1hw23f1hw2-Picsart-AiImageEnhancer.png"
+                        alt="Frinze Jhun Morales - SHS ICT Student">
+                </div>
+
+                <div class="about-content fade-up delay-100">
+                    <h2>About Me</h2>
+                    <p>Hello! I'm Frinze Jhun Morales, a Senior High School student in the ICT strand based in the
+                        Philippines. I'm highly passionate about the digital landscape and I am currently applying for
+                        my first SEO job to kickstart my career.</p>
+                    <p>While I am fresh to the industry, I have a strong foundation in technical architecture, content
+                        strategy, and user intent. I am eager to apply my technical background to comprehensive search
+                        engine optimizations that will align with your business goals.</p>
+
+                    <ul class="about-list">
+                        <li>
+                            <svg viewBox="0 0 24 24">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            Fast Learner & Highly Motivated
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            Strong ICT & Tech Foundation
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            Eager to Grow with Your Team
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Hire Me -->
+    <section id="why-me">
+        <div class="container">
+            <div class="fade-up">
+                <h2>Why Hire Me</h2>
+            </div>
+
+            <div class="grid-3">
+                <div class="glass-card fade-up">
+                    <div class="icon-box">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 3v18h18" />
+                            <path d="m19 9-5 5-4-4-3 3" />
+                        </svg>
+                    </div>
+                    <h3>Data-Driven Decisions</h3>
+                    <p>No guesswork. Every strategy is backed by deep analytics and thorough competitor research.</p>
+                </div>
+
+                <div class="glass-card fade-up delay-100">
+                    <div class="icon-box">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10" />
+                            <circle cx="12" cy="12" r="6" />
+                            <circle cx="12" cy="12" r="2" />
+                        </svg>
+                    </div>
+                    <h3>Proven ROI</h3>
+                    <p>I focus on revenue, not just vanity metrics. Increased traffic only matters if it converts.</p>
+                </div>
+
+                <div class="glass-card fade-up delay-200">
+                    <div class="icon-box">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                        </svg>
+                    </div>
+                    <h3>Always Up-to-Date</h3>
+                    <p>Google algorithms change constantly. I stay ahead of the curve so your rankings stay stable.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Expertise -->
+    <section id="expertise">
+        <div class="container">
+            <div class="fade-up">
+                <h2>My Core Expertise</h2>
+            </div>
+
+            <div class="grid-2">
+                <div class="glass-card fade-up">
+                    <span class="card-number">01</span>
+                    <h3>On-Page SEO</h3>
+                    <p>Optimizing titles, meta descriptions, headings, and internal linking structures.</p>
+                </div>
+
+                <div class="glass-card fade-up delay-100">
+                    <span class="card-number">02</span>
+                    <h3>Technical SEO</h3>
+                    <p>Fixing crawl errors, optimizing site speed, implementing schema markup.</p>
+                </div>
+
+                <div class="glass-card fade-up">
+                    <span class="card-number">03</span>
+                    <h3>Link Building</h3>
+                    <p>Acquiring high-authority backlinks through outreach and digital PR.</p>
+                </div>
+
+                <div class="glass-card fade-up delay-100">
+                    <span class="card-number">04</span>
+                    <h3>Keyword Research</h3>
+                    <p>Identifying high-intent, low-competition keywords for every funnel stage.</p>
+                </div>
+
+                <div class="glass-card fade-up">
+                    <span class="card-number">05</span>
+                    <h3>Content Strategy</h3>
+                    <p>Developing content clusters and topical maps to establish niche authority.</p>
+                </div>
+
+                <div class="glass-card fade-up delay-100">
+                    <span class="card-number">06</span>
+                    <h3>Analytics & Reporting</h3>
+                    <p>Looker Studio dashboards tracking sessions, keywords, and conversions via GA4 and GSC.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Goals -->
+    <section id="goals">
+        <div class="container">
+            <div class="fade-up">
+                <h2>Goals I Aim to Achieve</h2>
+            </div>
+
+            <div class="grid-3">
+                <div class="glass-card fade-up">
+                    <div class="icon-box"><span style="font-size: 1.5rem;">🎯</span></div>
+                    <h3>Grow Organic Traffic</h3>
+                    <p>Through smart keyword targeting and understanding search intent.</p>
+                </div>
+
+                <div class="glass-card fade-up delay-100">
+                    <div class="icon-box"><span style="font-size: 1.5rem;">📈</span></div>
+                    <h3>Improve Rankings</h3>
+                    <p>Implementing on-page optimization, content structure, and technical improvements.</p>
+                </div>
+
+                <div class="glass-card fade-up delay-200">
+                    <div class="icon-box"><span style="font-size: 1.5rem;">📍</span></div>
+                    <h3>Boost Local Visibility</h3>
+                    <p>Helping businesses get found on Google Search & Maps.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial -->
+    <section id="testimonial" style="padding: 120px 0;">
+        <div class="container">
+            <div class="glass-card testimonial-wrapper fade-up">
+                <span class="quote-mark">"</span>
+                <p class="testimonial-text">I'm just starting my journey — my first testimonial will come from you.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="fade-up">
+                    <h2>Open to New Opportunities</h2>
+                    <p>Whether you have a question or want to discuss a potential role, my inbox is open.</p>
+
+                    <div class="social-links">
+                        <a href="mailto:frinzeyt01@gmail.com" class="social-card">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                </path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            <span>frinzeyt01@gmail.com</span>
+                        </a>
+                        <a href="https://www.facebook.com/Frinze.Morales" target="_blank" class="social-card">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                            <span>Facebook Profile</span>
+                        </a>
+                        <a href="https://www.instagram.com/frinzeee_/" target="_blank" class="social-card">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                            <span>Instagram Profile</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="glass-card fade-up delay-100">
+                    <h3 style="margin-bottom: 2rem;">Send a Message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Email" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-control" placeholder="Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Message</button>
+                        <div id="formStatus"
+                            style="display:none; color: var(--gold-primary); margin-top: 1rem; text-align: center;">
+                            Message Sent Successfully!</div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-socials">
+                <a href="https://www.facebook.com/Frinze.Morales" target="_blank" aria-label="Facebook">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                    </svg>
+                </a>
+                <a href="https://www.instagram.com/frinzeee_/" target="_blank" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                </a>
+                <a href="mailto:frinzeyt01@gmail.com" aria-label="Email">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                </a>
+            </div>
+            <p style="margin-bottom: 0;">&copy; 2026 Frinze Jhun Morales. All rights reserved. Philippines.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Sticky Navbar
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) navbar.classList.add('scrolled');
+            else navbar.classList.remove('scrolled');
+        });
+
+        // Mobile Menu Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+        const links = navLinks.querySelectorAll('a');
+
+        mobileToggle.addEventListener('click', () => {
+            mobileToggle.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileToggle.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Intersection Observer for fade-up animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // Form Submission Demo
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const status = document.getElementById('formStatus');
+            status.style.display = 'block';
+            e.target.reset();
+            setTimeout(() => status.style.display = 'none', 3000);
+        });
+    </script>
+</body>
+
+</html>
